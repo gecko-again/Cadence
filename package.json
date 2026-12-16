@@ -1,0 +1,38 @@
+{
+  "name": "cadence-desktop",
+  "version": "1.0.0",
+  "description": "Apple-style Windows tracker for fitness goals, event countdowns, training days, and daily notes with floating desktop widgets.",
+  "author": "Cadence Contributors",
+  "license": "MIT",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n vite,electron \"vite\" \"npm run build:electron && wait-on http://127.0.0.1:5173 && electron . --dev\"",
+    "dev:web": "vite",
+    "start": "npm run build && electron .",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "tsc -p tsconfig.json --noEmit && vite build",
+    "build": "npm run build:renderer && npm run build:electron",
+    "test": "vitest run",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "temporal-polyfill": "^0.2.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3",
+    "wait-on": "^8.0.3"
+  }
+}

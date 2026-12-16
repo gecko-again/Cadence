@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+out/
+
+# Local development & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & IDE
+.env
+.env.local
+.vscode/*
+!.vscode/extensions.json
+
+# Local user data backups (never commit personal data)
+*.cadence-backup.json
+data.json
+store.json
