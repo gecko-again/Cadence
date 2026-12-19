@@ -41,6 +41,15 @@ jobs:
         shell: pwsh
         run: Get-ChildItem release -File | Select-Object Name, Length
 
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cadence-windows-exe
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/latest.yml
+
       - name: Publish release assets to GitHub Releases
         if: startsWith(github.ref, 'refs/tags/')
         shell: pwsh
