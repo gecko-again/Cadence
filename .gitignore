@@ -24,3 +24,7 @@ desktop.ini
 *.cadence-backup.json
 data.json
 store.json
+
+# Generated reel videos & capture logs
+promo/out/
+promo/*-log.txt
